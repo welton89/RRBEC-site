@@ -1,0 +1,158 @@
+.page {
+    min-height: calc(100vh - var(--header-height) - var(--bottom-nav-height));
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Hero ─────────────────────────────────────── */
+.hero {
+    position: relative;
+    background-image: url('https://img.freepik.com/fotos-gratis/coqueteis-e-coqueteis-em-casa-noturna_23-2149093603.jpg?semt=ais_hybrid&w=740');
+    background-size: cover;
+    background-position: center;
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 130px;
+}
+
+.heroOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(73, 41, 28, 0.3) 0%,
+            rgba(73, 41, 28, 0.7) 60%,
+            rgba(81, 78, 78, 1) 100%);
+}
+
+.heroTitle {
+    position: relative;
+    z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    font-weight: 900;
+    color: var(--secondary);
+    text-align: center;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    line-height: 1.15;
+}
+
+.heroTitle span {
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+/* ── Logo flutuante ───────────────────────────── */
+.logoWrapper {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    animation: fallIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+.logo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    padding: 0px;
+    object-fit: cover;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
+    border: none;
+    background: transparent;
+}
+
+/* ── Conteúdo ─────────────────────────────────── */
+.content {
+    flex: 1;
+    padding: 80px 1.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ── Social Icons ─────────────────────────────── */
+.socialRow {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.socialIcon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    font-size: 1.15rem;
+    transition: var(--transition);
+    backdrop-filter: blur(6px);
+}
+
+.socialIcon:hover {
+    background: var(--accent);
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ── Description ──────────────────────────────── */
+.description {
+    font-size: 0.95rem;
+    color: rgba(245, 240, 238, 0.7);
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* ── Action Buttons ───────────────────────────── */
+.actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.actionBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    color: var(--secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    text-align: left;
+}
+
+.actionBtn i:first-child {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+    color: var(--secondary);
+}
+
+.actionBtn:hover {
+    background: var(--accent);
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.actionBtn:active {
+    transform: scale(0.98);
+}
